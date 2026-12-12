@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanctuary Reflections | Glow's Haven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20260802">
+    <script src="https://kit.fontawesome.com/48c9b0a619.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="sanctuary-reflections.css">
+</head>
+<body class="luxury-theme">
+<div class="starfield-bg-container">
+    <img src="assets/starfield-dashboard.png" alt="" class="starfield-bg-img" aria-hidden="true">
+    <canvas id="dewCanvas" class="dew-canvas" aria-hidden="true"></canvas>
+    <div class="starfield-bg-veil"></div>
+</div>
+
+<header class="site-header">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo-link">
+            <img src="assets/GlowsHavenlogonobg.png" alt="Glow's Haven Logo" class="nav-logo">
+        </a>
+        <nav class="nav-links-center" id="navigationMenu" aria-label="Main navigation">
+            <a href="sanctuary.html">The Haven</a>
+            <a href="strategy-hub.html">Wings Guild</a>
+            <a href="sea-haven.html">Sea Haven</a>
+            <a href="library.html">The Library</a>
+            <a href="merch.html">Outfitters</a>
+            <a href="communities.html">Communities</a>
+        </nav>
+        <div class="nav-more-wrap">
+            <button type="button" class="nav-more-toggle" id="navMoreToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navPagesOverlay">
+                <span class="nav-more-bar"></span>
+                <span class="nav-more-bar"></span>
+                <span class="nav-more-bar"></span>
+            </button>
+        </div>
+        <a href="contact.html#donate" class="btn-support-silver desktop-only-cta">Support the Sanctuary</a>
+    </div>
+</header>
+
+<main class="reflection-page">
+    <header class="reflection-intro">
+        <h1 class="cinzel-header">Sanctuary Reflections</h1>
+        <p>A quiet space to catch your breath and take one steady step forward.</p>
+    </header>
+
+<section id="reflection-reader" class="reflection-reader reflection-card surface-card" aria-labelledby="reflection-reader-heading">
+    <h2 id="reflection-reader-heading" class="cinzel-header">Moment of Light</h2>
+    <p id="reflection-category" class="reflection-category"></p>
+    <blockquote id="reflection-quote"></blockquote>
+    <p id="reflection-author" hidden></p>
+    <p id="reflection-count" class="reflection-count"></p>
+    <div id="reflection-controls" class="reflection-actions" hidden>
+        <button type="button" data-reflection-action="previous">Previous</button>
+        <button type="button" data-reflection-action="toggle">Pause</button>
+        <button type="button" data-reflection-action="next">Next</button>
+    </div>
+    <p id="reflection-status" class="reflection-sr-only" role="status"></p>
+    <noscript><p>Enable JavaScript to browse the reflections.</p></noscript>
+</section>
+
+<section class="reflection-section" aria-labelledby="daily-steps-heading">
+    <h2 id="daily-steps-heading" class="cinzel-header">Daily Steps on the Path</h2>
+    <p>Small practices for grounding, setting boundaries, and reflecting on your day.</p>
+    <div class="reflection-grid">
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">The 90-Second Grounding Reset</h3>
+            <p>Pause and name three things you see, two things you hear, and one thing you can touch. If it feels comfortable, take a few slow breaths and bring your attention back to what’s around you.</p>
+        </article>
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">One Small Thing Off Your Plate</h3>
+            <p>Pick one task you can finish in two minutes, like replying to a message or clearing one surface. If you have more time, set a ten-minute timer and tidy one small area.</p>
+        </article>
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">Nightfall Inscription</h3>
+            <p>Before bed, jot down what’s on your mind for tomorrow. Then write one small win from today and one thing you’re grateful for.</p>
+        </article>
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">The Boundary Shield</h3>
+            <p>When a conversation feels draining, acknowledge what you heard and redirect toward a next step. If you need to step away, a kind no is enough. You can also mute a notification or unfollow a feed that drains you.</p>
+        </article>
+    </div>
+</section>
+
+<section class="reflection-section" aria-labelledby="continue-journey-heading">
+    <h2 id="continue-journey-heading" class="cinzel-header">Continue the Journey</h2>
+    <div class="reflection-grid">
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">The Morning Glow Show</h3>
+            <p>Join the conversation on X Spaces for encouragement and community connection, or connect with the Haven on Discord.</p>
+            <div class="reflection-actions">
+                <a href="https://x.com/GlowsHaven">The Morning Glow on X</a>
+                <a href="https://discord.com/invite/X28vNep535">Join the Haven Discord</a>
+            </div>
+        </article>
+        <article class="reflection-card surface-card">
+            <h3 class="cinzel-header">Starlight &amp; Resilience</h3>
+            <p>Explore <em>A 32-Day Celestial Coloring Journey</em> and other books by Elizabeth Freya Westerhaus.</p>
+            <div class="reflection-actions"><a href="https://amazon.com/author/elizabethfreyawesterhaus">Explore the Books on Amazon</a></div>
+        </article>
+    </div>
+</section>
+
+<aside class="reflection-section reflection-card surface-card" aria-labelledby="sanctuary-note-heading">
+    <h2 id="sanctuary-note-heading" class="cinzel-header">Sanctuary Note</h2>
+    <p>Glow’s Haven offers peer support, encouragement, and resources for personal growth. These resources are for education and reflection. For clinical care or crisis support, contact a licensed professional or a crisis service in your area.</p>
+    <div class="reflection-actions"><a href="contact.html">Contact the Haven</a></div>
+</aside>
+
+</main>
+
+<footer class="site-footer centered-text" style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding: 40px 20px;">
+    <div class="footer-content">
+        <p class="cinzel-header" style="font-size: 1rem; letter-spacing: 2px; margin-bottom: 15px; color: var(--white);">
+            Glow&#8217;s Haven LLC: Built in Web3. Rooted in Tennessee. Defined by Integrity.
+        </p>
+        <p class="montserrat-text legal-links-row" style="margin-bottom: 20px; font-size: 0.85rem; letter-spacing: 0.5px; opacity: 0.7;">
+            <a href="privacy.html" style="color: var(--silver-accent); text-decoration: none; margin: 0 10px;">Privacy Policy</a> |
+            <a href="disclaimers.html" style="color: var(--silver-accent); text-decoration: none; margin: 0 10px;">Terms of Service</a> |
+            <a href="disclaimers.html" style="color: var(--silver-accent); text-decoration: none; margin: 0 10px;">Project Disclaimers</a> |
+            <a href="contact.html" style="color: var(--silver-accent); text-decoration: none; margin: 0 10px;">Contact</a>
+        </p>
+        <p class="montserrat-text" style="gap: 20px; display: flex; justify-content: center; font-size: 1.2rem; margin-bottom: 25px;">
+            <a href="#" style="color: var(--silver-accent); transition: color 0.3s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#D5D8DC'"><i class="fab fa-discord"></i></a>
+            <a href="https://x.com/GlowsHaven" target="_blank" style="color: var(--silver-accent); transition: color 0.3s;" onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#D5D8DC'"><i class="fab fa-x-twitter"></i></a>
+        </p>
+        <p class="small-print" style="font-size: 0.75rem; opacity: 0.3; letter-spacing: 1px;">
+            &copy; 2026 Glow&#8217;s Haven LLC. Registered in the State of Tennessee. All Rights Reserved.
+        </p>
+    </div>
+</footer>
+
+<div class="nav-pages-overlay" id="navPagesOverlay" aria-hidden="true">
+    <div class="nav-pages-backdrop" id="navPagesBackdrop"></div>
+    <nav class="nav-pages-panel" role="navigation" aria-label="Site menu">
+        <button type="button" class="nav-pages-close" id="navPagesClose" aria-label="Close menu">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <p class="nav-pages-eyebrow">Navigate the Haven</p>
+        <ul class="nav-pages-list" id="navMoreMenu">
+            <li class="nav-pages-mobile-only"><a href="index.html">Home</a></li>
+            <li class="nav-pages-mobile-only"><a href="sanctuary.html">The Haven</a></li>
+            <li class="nav-pages-mobile-only"><a href="strategy-hub.html">Wings Guild</a></li>
+            <li class="nav-pages-mobile-only"><a href="sea-haven.html">Sea Haven</a></li>
+            <li class="nav-pages-mobile-only"><a href="library.html">The Library</a></li>
+            <li class="nav-pages-mobile-only"><a href="merch.html">Outfitters</a></li>
+            <li class="nav-pages-mobile-only"><a href="communities.html">Communities</a></li>
+            <li class="nav-pages-mobile-only nav-pages-support"><a href="contact.html#donate" class="nav-pages-support-link">Support the Sanctuary</a></li>
+            <li class="nav-pages-divider" aria-hidden="true"></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+
+<script src="site.js?v=reflections-1"></script>
+
+</body>
+</html>
