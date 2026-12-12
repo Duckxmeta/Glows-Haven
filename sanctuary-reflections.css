@@ -40,21 +40,19 @@ letter-spacing: 0.1em;
 .reflection-reader {
 display: grid;
 justify-items: center;
-max-width: 62rem;
-padding: clamp(1.75rem, 6vw, 5rem) clamp(1rem, 7vw, 5rem);
+max-width: 49rem;
+padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 5vw, 3.5rem);
 margin: 0 auto;
-border: 1px solid rgba(194, 225, 241, 0.42);
+border: 1px solid #b9e2ef;
 border-radius: 0.55rem;
-background: linear-gradient(145deg, rgba(17, 52, 70, 0.63), rgba(4, 19, 34, 0.77));
-backdrop-filter: blur(12px);
+background: transparent;
 color: #f5f9fc;
 text-align: center;
-box-shadow: 0 1.75rem 5rem rgba(0, 0, 0, 0.34), 0 0 4rem rgba(239, 207, 142, 0.14);
 }
 .reflection-reader h2 {
 margin: 0;
 color: #f5f9fc;
-font-size: clamp(1.85rem, 5.4vw, 3.7rem);
+font-size: clamp(1.55rem, 4.5vw, 2.8rem);
 letter-spacing: 0.045em;
 line-height: 1.15;
 }
@@ -62,19 +60,20 @@ line-height: 1.15;
 width: 3.5rem;
 height: 1px;
 margin: clamp(1.1rem, 3vw, 2rem) 0;
-background: #a47b37;
+background: #e4cb8e;
 }
 .reflection-quote-content {
 display: grid;
 align-content: center;
 width: 100%;
-min-height: clamp(11rem, 25vw, 15rem);
+min-height: clamp(8rem, 18vw, 11rem);
 }
 .reflection-reader blockquote {
 margin: 0.8rem auto 0;
 max-width: 36rem;
 font: 400 clamp(1.35rem, 3.6vw, 2.35rem)/1.45 Georgia, serif;
 color: #f5f9fc;
+text-shadow: 0 2px 8px #051424;
 text-wrap: pretty;
 overflow-wrap: anywhere;
 }
@@ -179,7 +178,7 @@ body:has(.donate-modal.is-open) .reflection-widget { visibility: hidden; }
 @media (max-width: 640px) {
 .reflection-grid { grid-template-columns: 1fr; }
 .reflection-intro p { font-size: 0.9rem; }
-.reflection-quote-content { min-height: 13rem; }
+.reflection-quote-content { min-height: 10rem; }
 .reflection-widget .reflection-popup { width: min(23rem, calc(100vw - 2rem)); }
 }
 @media (prefers-reduced-motion: reduce) {
