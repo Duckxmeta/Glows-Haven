@@ -39,10 +39,10 @@ history.replaceState(history.state, '', '#' + quote.id);
 
 transition?.cancel();
 if (animate && !reducedMotion.matches && typeof quoteContent.animate === 'function') {
-    transition = quoteContent.animate([{ opacity: 0.35 }, { opacity: 1 }], {
-        duration: 720,
-        easing: 'ease-out'
-    });
+transition = quoteContent.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+duration: 720,
+easing: 'ease-out'
+});
 }
 
 }
@@ -96,22 +96,41 @@ const close = widget.querySelector('.reflection-close');
 const link = widget.querySelector('.reflection-more');
 const preferred = quotes.filter(quote => quote.author === 'Glow');
 const pool = preferred.length ? preferred : quotes;
-const quote = pool[Math.floor(Math.random() * pool.length)];
-card.querySelector('blockquote').textContent = quote.text;
+let index = Math.floor(Math.random() * pool.length);
+const quoteText = card.querySelector('blockquote');
 const author = card.querySelector('.reflection-popup-author');
+const destination = new URL('sanctuary-reflections.html', base);
+let openingTimer;
+let rotationTimer;
+
+function renderQuote() {
+const quote = pool[index];
+quoteText.textContent = quote.text;
 author.textContent = quote.author ? '— ' + quote.author : '';
 author.hidden = !quote.author;
-const destination = new URL('sanctuary-reflections.html', base);
 destination.hash = quote.id;
 link.href = destination.href;
+}
 
-let openingTimer;
+function scheduleRotation() {
+window.clearTimeout(rotationTimer);
+if (card.hidden || document.hidden || pool.length < 2) return;
+rotationTimer = window.setTimeout(() => {
+index = (index + 1) % pool.length;
+renderQuote();
+scheduleRotation();
+}, 15000);
+}
 
 function setOpen(open) {
 window.clearTimeout(openingTimer);
 card.hidden = !open;
 tab.setAttribute('aria-expanded', String(open));
+scheduleRotation();
 }
+
+renderQuote();
+document.addEventListener('visibilitychange', scheduleRotation);
 
 function dismiss() {
 setOpen(false);
@@ -158,7 +177,7 @@ setOpen(true);
 
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = new URL('sanctuary-reflections.css?v=4', base);
+stylesheet.href = new URL('sanctuary-reflections.css?v=5', base);
 stylesheet.addEventListener('load', () => {
 document.body.append(widget);
 openingTimer = window.setTimeout(autoOpen, 3000);
