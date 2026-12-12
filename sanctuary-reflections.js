@@ -29,43 +29,44 @@ let timer;
 let transition;
 
 function render(animate = false) {
-    const quote = quotes[index];
-    category.textContent = quote.category;
-    text.textContent = quote.text;
-    author.textContent = quote.author ? '— ' + quote.author : '';
-    author.hidden = !quote.author;
-    counter.textContent = (index + 1) + ' / ' + quotes.length;
-    history.replaceState(history.state, '', '#' + quote.id);
+const quote = quotes[index];
+category.textContent = quote.category;
+text.textContent = quote.text;
+author.textContent = quote.author ? '— ' + quote.author : '';
+author.hidden = !quote.author;
+counter.textContent = (index + 1) + ' / ' + quotes.length;
+history.replaceState(history.state, '', '#' + quote.id);
 
-    transition?.cancel();
-    if (animate && !reducedMotion.matches) {
-        transition = quoteContent.animate([{ opacity: 0.35 }, { opacity: 1 }], {
-            duration: 720,
-            easing: 'ease-out'
-        });
-    }
+transition?.cancel();
+if (animate && !reducedMotion.matches && typeof quoteContent.animate === 'function') {
+    transition = quoteContent.animate([{ opacity: 0.35 }, { opacity: 1 }], {
+        duration: 720,
+        easing: 'ease-out'
+    });
+}
+
 }
 
 function schedule() {
-    window.clearTimeout(timer);
-    if (document.hidden || quotes.length < 2) return;
-    timer = window.setTimeout(() => {
-        index = (index + 1) % quotes.length;
-        render(true);
-        schedule();
-    }, 15000);
+window.clearTimeout(timer);
+if (document.hidden || quotes.length < 2) return;
+timer = window.setTimeout(() => {
+index = (index + 1) % quotes.length;
+render(true);
+schedule();
+}, 15000);
 }
 
 window.addEventListener('hashchange', () => {
-    const requested = findCurrent();
-    if (requested === -1) return;
-    index = requested;
-    render(true);
-    schedule();
+const requested = findCurrent();
+if (requested === -1) return;
+index = requested;
+render(true);
+schedule();
 });
 document.addEventListener('visibilitychange', schedule);
 reducedMotion.addEventListener('change', event => {
-    if (event.matches) transition?.cancel();
+if (event.matches) transition?.cancel();
 });
 
 render();
@@ -77,17 +78,17 @@ function initPrompt(quotes) {
 const widget = document.createElement('aside');
 widget.className = 'reflection-widget';
 widget.setAttribute('aria-label', 'Moment of Light');
-widget.innerHTML =         <div id="moment-of-light-card" class="reflection-card reflection-popup" hidden>
-            <div class="reflection-popup-header">
-                <strong class="cinzel-header">Moment of Light</strong>
-                <button type="button" class="reflection-close" aria-label="Close Moment of Light">&times;</button>
-            </div>
-            <blockquote></blockquote>
-            <p class="reflection-popup-author" hidden></p>
-            <a class="reflection-more">Read more quotes</a>
-        </div>
-        <button type="button" class="reflection-tab" aria-expanded="false" aria-controls="moment-of-light-card">Moment of Light</button>
-   ;
+widget.innerHTML =
+'<div id="moment-of-light-card" class="reflection-card reflection-popup" hidden>' +
+'<div class="reflection-popup-header">' +
+'<strong class="cinzel-header">Moment of Light</strong>' +
+'<button type="button" class="reflection-close" aria-label="Close Moment of Light">×</button>' +
+'</div>' +
+'<blockquote></blockquote>' +
+'<p class="reflection-popup-author" hidden></p>' +
+'<a class="reflection-more">Read more quotes</a>' +
+'</div>' +
+'<button type="button" class="reflection-tab" aria-expanded="false" aria-controls="moment-of-light-card">Moment of Light</button>';
 
 const card = widget.querySelector('.reflection-popup');
 const tab = widget.querySelector('.reflection-tab');
@@ -107,60 +108,60 @@ link.href = destination.href;
 let openingTimer;
 
 function setOpen(open) {
-    window.clearTimeout(openingTimer);
-    card.hidden = !open;
-    tab.setAttribute('aria-expanded', String(open));
+window.clearTimeout(openingTimer);
+card.hidden = !open;
+tab.setAttribute('aria-expanded', String(open));
 }
 
 function dismiss() {
-    setOpen(false);
-    try {
-        localStorage.setItem(dismissedKey, '1');
-    } catch {
-        // The close action still works when browser storage is unavailable.
-    }
-    tab.focus();
+setOpen(false);
+try {
+localStorage.setItem(dismissedKey, '1');
+} catch {
+// The close action still works when browser storage is unavailable.
+}
+tab.focus();
 }
 
 tab.addEventListener('click', () => {
-    if (!card.hidden) {
-        dismiss();
-        return;
-    }
-    try {
-        localStorage.removeItem(dismissedKey);
-    } catch {
-        // The tab can still open the quote.
-    }
-    setOpen(true);
-    close.focus();
+if (!card.hidden) {
+dismiss();
+return;
+}
+try {
+localStorage.removeItem(dismissedKey);
+} catch {
+// The tab can still open the quote.
+}
+setOpen(true);
+close.focus();
 });
 close.addEventListener('click', dismiss);
 widget.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !card.hidden) dismiss();
+if (event.key === 'Escape' && !card.hidden) dismiss();
 });
 
 function autoOpen() {
-    try {
-        if (localStorage.getItem(dismissedKey)) return;
-    } catch {
-        // Open the prompt even if a browser blocks storage.
-    }
-    const editing = document.activeElement?.closest('input, textarea, select, [contenteditable]');
-    const overlay = document.querySelector('#navPagesOverlay.is-open, dialog[open], .donate-modal.is-open');
-    if (document.hidden || editing || overlay) {
-        openingTimer = window.setTimeout(autoOpen, 1000);
-        return;
-    }
-    setOpen(true);
+try {
+if (localStorage.getItem(dismissedKey)) return;
+} catch {
+// Open the prompt even if a browser blocks storage.
+}
+const editing = document.activeElement?.closest('input, textarea, select, [contenteditable]');
+const overlay = document.querySelector('#navPagesOverlay.is-open, dialog[open], .donate-modal.is-open');
+if (document.hidden || editing || overlay) {
+openingTimer = window.setTimeout(autoOpen, 1000);
+return;
+}
+setOpen(true);
 }
 
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
-stylesheet.href = new URL('sanctuary-reflections.css?v=3', base);
+stylesheet.href = new URL('sanctuary-reflections.css?v=4', base);
 stylesheet.addEventListener('load', () => {
-    document.body.append(widget);
-    openingTimer = window.setTimeout(autoOpen, 3000);
+document.body.append(widget);
+openingTimer = window.setTimeout(autoOpen, 3000);
 }, { once: true });
 document.head.append(stylesheet);
 
@@ -168,7 +169,7 @@ document.head.append(stylesheet);
 
 loadQuotes().then(quotes => {
 if (!quotes.length) {
-if (reader) document.getElementById('reflection-quote').textContent = 'The reflections could not load. Please refresh to try again.';
+// Keep the quote already rendered in the page if the data is unavailable.
 return;
 }
 if (reader) initReader(quotes);
