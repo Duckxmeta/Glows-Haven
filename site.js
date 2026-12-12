@@ -379,7 +379,7 @@ const siteScript = document.currentScript;
 if (!siteScript) return;
 
 const reflectionsScript = document.createElement('script');
-reflectionsScript.src = new URL('sanctuary-reflections.js?v=4', siteScript.src);
+reflectionsScript.src = new URL('sanctuary-reflections.js?v=5', siteScript.src);
 document.head.append(reflectionsScript);
 
 })();
